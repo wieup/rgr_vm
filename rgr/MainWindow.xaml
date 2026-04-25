@@ -1,0 +1,116 @@
+﻿<Window x:Class="RGR_VychMat_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="РГР по вычислительной математике" 
+        Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen">
+
+    <TabControl Margin="10">
+
+        <!-- ========== ЗАДАНИЕ 1 ========== -->
+        <TabItem Header="1. Метод Гаусса">
+            <ScrollViewer>
+                <StackPanel Margin="10">
+                    <TextBlock Text="Исходные данные:" FontWeight="Bold" FontSize="14"/>
+                    <TextBlock Text="A = [[3, 2, 1], [3, 1, 4], [2, -1, 4]]   b = [6, 8, 5]" Margin="0,5,0,10"/>
+
+                    <Button x:Name="BtnTask1" Content="Вычислить" Click="BtnTask1_Click" 
+                            Width="150" Height="30" Margin="0,0,0,10"/>
+
+                    <TextBlock x:Name="TxtTask1Result" TextWrapping="Wrap" FontFamily="Consolas"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- ========== ЗАДАНИЕ 2 ========== -->
+        <TabItem Header="2. Метод квадратных корней">
+            <ScrollViewer>
+                <StackPanel Margin="10">
+                    <TextBlock Text="Исходные данные:" FontWeight="Bold" FontSize="14"/>
+                    <TextBlock Text="A = [[3.1, 1.5, 1.0], [1.5, 2.5, 0.5], [1.0, 0.5, 4.2]]" Margin="0,5,0,0"/>
+                    <TextBlock Text="b = [10.83, 9.20, 17.10]" Margin="0,0,0,10"/>
+
+                    <Button x:Name="BtnTask2" Content="Вычислить" Click="BtnTask2_Click" 
+                            Width="150" Height="30" Margin="0,0,0,10"/>
+
+                    <TextBlock x:Name="TxtTask2Result" TextWrapping="Wrap" FontFamily="Consolas"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- ========== ЗАДАНИЕ 3 ========== -->
+        <TabItem Header="3. Степенной метод">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Матрица A = [[1, 2, 3], [0, 3, 5], [0, 0, 6]]" 
+                           Margin="10" FontWeight="Bold"/>
+
+                <Button Grid.Row="1" x:Name="BtnTask3" Content="Вычислить степенным методом" 
+                        Click="BtnTask3_Click" Width="200" Height="30" Margin="10,0,0,10"/>
+
+                <oxy:PlotView Grid.Row="2" x:Name="PlotPowerMethod"/>
+
+                <TextBlock Grid.Row="3" x:Name="TxtTask3Result" Margin="10" 
+                           TextWrapping="Wrap" FontFamily="Consolas"/>
+            </Grid>
+        </TabItem>
+
+        <!-- ========== ЗАДАНИЕ 4 ========== -->
+        <TabItem Header="4. Комбинированный метод (x² - sin x = 0)">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Уравнение: f(x) = x² - sin(x) = 0" 
+                           Margin="10" FontWeight="Bold"/>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10">
+                    <Button x:Name="BtnTask4" Content="Вычислить корни" Click="BtnTask4_Click" 
+                            Width="150" Height="30" Margin="0,0,20,0"/>
+                </StackPanel>
+
+                <oxy:PlotView Grid.Row="2" x:Name="PlotFunction"/>
+
+                <TextBlock Grid.Row="3" x:Name="TxtTask4Result" Margin="10" 
+                           TextWrapping="Wrap" FontFamily="Consolas"/>
+            </Grid>
+        </TabItem>
+
+        <!-- ========== ЗАДАНИЕ 5 ========== -->
+        <TabItem Header="5. Интерполяция Лагранжа">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Таблица: y = x^(1/3)" FontWeight="Bold" Margin="10"/>
+                <TextBlock Grid.Row="1" Text="x:   1.0    1.1    1.3    1.5" Margin="10,0,0,0"/>
+                <TextBlock Grid.Row="1" Text="y:   1.0    1.032  1.091  1.145" Margin="10,20,0,0"/>
+
+                <Button Grid.Row="1" x:Name="BtnTask5" Content="Построить интерполяцию" 
+                        Click="BtnTask5_Click" Width="180" Height="30" 
+                        HorizontalAlignment="Right" Margin="0,0,20,0"/>
+
+                <oxy:PlotView Grid.Row="2" x:Name="PlotLagrange"/>
+
+                <TextBlock Grid.Row="3" x:Name="TxtTask5Result" Margin="10" 
+                           TextWrapping="Wrap" FontFamily="Consolas"/>
+            </Grid>
+        </TabItem>
+
+    </TabControl>
+</Window>
